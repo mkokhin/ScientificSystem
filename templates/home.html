@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Добро пожаловать в систему учёта научного оборудования!</h1>
+    
+    {% if user.is_authenticated %}
+        <div class="alert alert-success mt-4">
+            <h4>Вы вошли как: {{ user.get_full_name|default:user.username }}</h4>
+            <p>Email: {{ user.email }}</p>
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'profile' %}" class="btn btn-primary">Мой профиль</a>
+            <a href="{% url 'experiments:list' %}" class="btn btn-success">Мои эксперименты</a>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">Выход</a>
+        </div>
+    {% else %}
+        <p class="mt-4">Для работы с системой необходимо войти или зарегистрироваться.</p>
+        <div class="mt-4">
+            <a href="{% url 'login' %}" class="btn btn-primary">Вход</a>
+            <a href="{% url 'register' %}" class="btn btn-success">Регистрация</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
